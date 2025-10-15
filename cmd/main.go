@@ -18,6 +18,7 @@ func main() {
 	calcRepo := calculationService.NewCalculationRepository(database)
 	calcService := calculationService.NewcalculationService(calcRepo)
 	calcHandlers := handlers.NewCalculationHandler(calcService)
+	yooHandler := handlers.NewYooKassaHandler("1186118", "test_UCx0hVMVR6eFWQeKTInVjxvxN6dREohT7MAxlWODRQA")
 
 	e := echo.New()
 
@@ -28,6 +29,8 @@ func main() {
 	e.POST("/calculations", calcHandlers.PostCalculation)
 	e.PATCH("/calculations/:id", calcHandlers.PatchCalculation)
 	e.DELETE("/calculations/:id", calcHandlers.DeleteCalculation)
+	e.POST("/yookassa/test", yooHandler.CreateTestPayment)
+	e.POST("/yookassa/notifacion", yooHandler.Notification)
 
-	e.Start("localhost:8080")
+	e.Start("localhost:8089")
 }
