@@ -15,10 +15,12 @@ type YooKassaHandler struct {
 }
 
 type PaymentRequest struct {
-	Amount      string `json:"amount"`
-	Currency    string `json:"currency"`
-	Description string `json:"description"`
-	ReturnURL   string `json:"return_url"`
+	Amount       string `json:"amount"`
+	Currency     string `json:"currency"`
+	Description  string `json:"description"`
+	ReturnURL    string `json:"return_url"`
+	PaymentToken string `json:"payment_token"`
+	PaymentType  string `json:"payment_method_data"`
 }
 
 func NewYooKassaHandler(shopID, secretKey string) *YooKassaHandler {
@@ -38,16 +40,20 @@ func (h *YooKassaHandler) CreateTestPayment(c echo.Context) error {
 	idempotenceKey := uuid.New().String()
 
 	paymentData := map[string]interface{}{
+		"payment_token": req.PaymentToken,
 		"amount": map[string]interface{}{
 			"value":    req.Amount,
 			"currency": "RUB",
 		},
+		"capture": true,
+		"payment_method_data": map[string]interface{}{
+			"type": req.PaymentType,
+		},
 		"confirmation": map[string]interface{}{
 			"type":       "redirect",
-			"return_url": "https://example.com/return",
+			"return_url": req.ReturnURL,
 		},
 		"description": req.Description,
-		"capture":     true,
 	}
 
 	resp, err := client.R().

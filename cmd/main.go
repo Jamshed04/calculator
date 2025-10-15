@@ -18,7 +18,7 @@ func main() {
 	calcRepo := calculationService.NewCalculationRepository(database)
 	calcService := calculationService.NewcalculationService(calcRepo)
 	calcHandlers := handlers.NewCalculationHandler(calcService)
-	yooHandler := handlers.NewYooKassaHandler("1186118", "test_UCx0hVMVR6eFWQeKTInVjxvxN6dREohT7MAxlWODRQA")
+	yooHandler := handlers.NewYooKassaHandler("1186118", "test_MTE4NjExOEcba6eTOQNkwF6umC4tkgdCAXX_1Vzq9BY")
 
 	e := echo.New()
 
